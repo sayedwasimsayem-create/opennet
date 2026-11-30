@@ -1,0 +1,6 @@
+{
+  "name": "OPENNET",
+  "description": "Universal Artificial Intelligence Platform, Research Intelligence Workspace, and Defensive Network Monitoring System. Intelligence Without Boundaries.",
+  "requestFramePermissions": ["geolocation", "microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

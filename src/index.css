@@ -1,0 +1,166 @@
+@import "tailwindcss";
+@import "katex/dist/katex.min.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg-primary: #fafafa;
+  --bg-secondary: #ffffff;
+  --bg-panel: #f2f3f5;
+  --border-subtle: #e0e2e7;
+  --text-primary: #111318;
+  --text-secondary: #5a606d;
+  --accent-red: #c90020;
+  --accent-red-bright: #ff303d;
+  --accent-red-muted: rgba(201, 0, 32, 0.1);
+}
+
+.dark {
+  --bg-primary: #050505;
+  --bg-secondary: #0a0a0a;
+  --bg-panel: #151515;
+  --border-subtle: #292929;
+  --text-primary: #f5f5f5;
+  --text-secondary: #999999;
+  --accent-red: #c90020;
+  --accent-red-bright: #ff303d;
+  --accent-red-muted: rgba(201, 0, 32, 0.16);
+}
+
+@layer base {
+  html {
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: "Outfit", -apple-system, BlinkMacSystemFont, sans-serif;
+    text-wrap: balance;
+  }
+
+  code, pre, kbd, samp, .font-mono {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Subtle crimson focus ring and scrollbar discipline */
+*:focus-visible {
+  outline: 2px solid var(--accent-red-bright);
+  outline-offset: 2px;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-subtle);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-red);
+}
+
+/* Markdown prose inside OPENNET responses */
+.opennet-prose {
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  color: var(--text-primary);
+  word-break: break-word;
+}
+
+.opennet-prose p + p {
+  margin-top: 0.75rem;
+}
+
+.opennet-prose h1,
+.opennet-prose h2,
+.opennet-prose h3,
+.opennet-prose h4 {
+  font-family: "Outfit", sans-serif;
+  font-weight: 600;
+  margin-top: 1.25rem;
+  margin-bottom: 0.5rem;
+  color: var(--text-primary);
+}
+
+.opennet-prose h1 { font-size: 1.35rem; }
+.opennet-prose h2 { font-size: 1.15rem; }
+.opennet-prose h3 { font-size: 1.025rem; }
+
+.opennet-prose ul,
+.opennet-prose ol {
+  margin-top: 0.5rem;
+  margin-bottom: 0.75rem;
+  padding-left: 1.35rem;
+}
+
+.opennet-prose ul { list-style-type: disc; }
+.opennet-prose ol { list-style-type: decimal; }
+
+.opennet-prose li + li {
+  margin-top: 0.25rem;
+}
+
+.opennet-prose a {
+  color: var(--accent-red-bright);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.opennet-prose blockquote {
+  border-left: 2px solid var(--accent-red);
+  padding-left: 0.875rem;
+  margin: 0.75rem 0;
+  color: var(--text-secondary);
+}
+
+.opennet-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.875rem 0;
+  font-size: 0.85rem;
+}
+
+.opennet-prose th,
+.opennet-prose td {
+  border: 1px solid var(--border-subtle);
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+}
+
+.opennet-prose th {
+  background: var(--bg-panel);
+  font-weight: 600;
+}
+
+.opennet-prose :not(pre) > code {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-subtle);
+  border-radius: 0.35rem;
+  padding: 0.1rem 0.35rem;
+  font-size: 0.84em;
+}
+
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
